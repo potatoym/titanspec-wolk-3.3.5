@@ -3,6 +3,7 @@
 -- *                                                                        
 -- * By: Rothpada                                                           
 -- * Acknowledgements: Animammal (http://wowinterface.com/downloads/info13386-SilentRespec.html)
+-- nil string bug fixed by potatoym
 -- ************************************************************************** --
 
 local TITAN_SPEC_ID = "TitanSpec";
@@ -149,7 +150,7 @@ function TitanPanelTitanSpecButton_GetTooltipText(self)
     local t1 = L["TITAN_SPEC_PRIMARY_SPEC"];
     local t2 = L["TITAN_SPEC_SECONDARY_SPEC"];
 
-    -- 安全字段
+    -- safe string
     local label1 = CustomLabel[1] or ""
     local label2 = CustomLabel[2] or ""
 
@@ -159,13 +160,13 @@ function TitanPanelTitanSpecButton_GetTooltipText(self)
     local pts1 = BuildPts[1] or "?"
     local pts2 = BuildPts[2] or "?"
 
-    -- t1: 主天赋
+    -- t1: main spec
     if label1 ~= "" then
         t1 = t1 .. label1 .. " - "
     end
     t1 = t1 .. name1 .. " (" .. pts1 .. ")"
 
-    -- t2: 副天赋
+    -- t2: second spec
     if GetNumTalentGroups() == 2 then
         if label2 ~= "" then
             t2 = t2 .. label2 .. " - "
@@ -182,7 +183,7 @@ function TitanPanelTitanSpecButton_GetTooltipText(self)
             end
         end
     else
-        -- 无副天赋
+        -- no second spec
         t2 = t2 .. L["TITAN_SPEC_NONE"]
         if TitanGetVar(TITAN_SPEC_ID, "ShowColours") then
             t1 = TitanSpec_getColouredText(t1, "green")
@@ -296,3 +297,4 @@ function TitanSpec_spamFilter(self, event, ...)
 	end
 	return false, args;
 end
+
